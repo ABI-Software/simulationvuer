@@ -934,33 +934,10 @@ export default {
   line-height: 1.5;
 }
 
-:deep(.p-floatlabel:has(input:focus)) label,
-:deep(.p-floatlabel:has(input:-webkit-autofill)) label,
-:deep(.p-floatlabel:has(textarea:focus)) label,
-:deep(.p-floatlabel:has(.p-inputwrapper-focus)) label {
-  color: #8300bf;
-}
-
 :deep(.p-inputnumber-button) {
   background-color: transparent;
   border: 0;
   padding: 0;
-}
-
-:deep(.p-inputtext:enabled:focus) {
-  border-color: #8300bf;
-}
-
-:deep(.p-progressbar-value) {
-  background-color: #8300bf !important;
-}
-
-:deep(.p-select:not(.p-disabled).p-focus) {
-  border-color: #8300bf;
-}
-
-:deep(.p-slider-range) {
-  background-color: #8300bf;
 }
 
 :deep(.pi) {
@@ -1165,6 +1142,29 @@ span.error {
 </style>
 
 <style>
+/*
+ * Use our purple rather than PrimeVue's green (emerald) as OpenCOR's primary colour. PrimeVue defines its
+ * `--p-primary-*` palette on `:root` at runtime and resolves all of its component colours there too, while OpenCOR's
+ * overlays (select dropdowns, context menus, toasts, etc.) are teleported to `<body>`. So, the palette cannot be
+ * scoped to OpenCOR's container and has to be overridden on `:root`. To limit the impact on the host application, we
+ * only do so while an OpenCOR-based simulation is actually mounted (`:has()` also makes the selector more specific than
+ * `:root`, which is needed since PrimeVue's styles get injected after ours).
+ */
+
+:root:has(.simulation-vuer > .opencor) {
+  --p-primary-50: #f3e6f9;
+  --p-primary-100: #e6ccf2;
+  --p-primary-200: #dab3ec;
+  --p-primary-300: #c180df;
+  --p-primary-400: #a84dd2;
+  --p-primary-500: #8300bf;
+  --p-primary-600: #7600ac;
+  --p-primary-700: #690099;
+  --p-primary-800: #5c0086;
+  --p-primary-900: #4f0073;
+  --p-primary-950: #420060;
+}
+
 /* Note: not sure why, but the following rules need to be global!? */
 
 .p-contextmenu-item-label,
