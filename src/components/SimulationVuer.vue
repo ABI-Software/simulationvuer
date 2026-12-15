@@ -45,7 +45,6 @@
             :metadata="plotMetadata(index)"
             :data-source="{ data: simulationResults[index] }"
             :plotLayout="layout[index]"
-            :plotType="'plotly-only'"
             :selectorUi="false"
           />
         </div>
@@ -528,37 +527,17 @@ export default {
       this.simulationUiInfo.output.plots.forEach((outputPlot) => {
         ++index;
 
+        // Only the axis titles: PlotVuer (2.0 and later) fits its plot to its container, and
+        // ignores Plotly's other layout options (e.g. margins or fonts).
         this.layout[index] = {
-          paper_bgcolor: 'rgba(0, 0, 0, 0)',
-          plot_bgcolor: 'rgba(0, 0, 0, 0)',
-          autosize: true,
-          margin: {
-            t: 25,
-            l: 55,
-            r: 25,
-            b: 30,
-            pad: 4,
-          },
-          loading: false,
-          options: {
-            responsive: true,
-            scrollZoom: true,
-          },
-          dragmode: 'pan',
           xaxis: {
             title: {
               text: outputPlot.xAxisTitle,
-              font: {
-                size: 10,
-              },
             },
           },
           yaxis: {
             title: {
               text: outputPlot.yAxisTitle,
-              font: {
-                size: 10,
-              },
             },
           },
         };
@@ -1018,10 +997,6 @@ div.main-right.x8 > .plotvuer_parent {
 
 div.main-right.x9 > .plotvuer_parent {
   height: 11.111%;
-}
-
-:deep(div.main-right div.controls) {
-  height: 0;
 }
 
 div.opencor {
