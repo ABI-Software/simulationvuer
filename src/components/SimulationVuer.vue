@@ -934,12 +934,6 @@ export default {
   line-height: 1.5;
 }
 
-:deep(.p-inputnumber-button) {
-  background-color: transparent;
-  border: 0;
-  padding: 0;
-}
-
 :deep(.pi) {
   line-height: 20px;
 }
